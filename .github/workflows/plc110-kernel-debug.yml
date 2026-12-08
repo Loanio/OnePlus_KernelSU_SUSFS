@@ -21,6 +21,11 @@ jobs:
       - name: Checkout WildKernels build definitions
         uses: actions/checkout@v6
 
+      - name: Install ccache
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ccache
+
       - name: Build kernel with ABI artifacts
         uses: ./.github/actions/build-kernel
         with:
