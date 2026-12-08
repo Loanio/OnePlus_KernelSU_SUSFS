@@ -29,7 +29,7 @@ jobs:
       - name: Install ccache and dos2unix
         run: |
           sudo apt-get update
-          sudo apt-get install -y ccache dos2unix
+          sudo apt-get install -y ccache dos2unix libelf-dev
 
       - name: Build kernel with ABI artifacts
         uses: ./.github/actions/build-kernel
