@@ -17,6 +17,10 @@ jobs:
     name: Build OP-ACE-5-ULTRA A15 6.6 kernel debug artifacts
     runs-on: ubuntu-24.04
     timeout-minutes: 360
+    env:
+      CCACHE_DIR: ${{ github.workspace }}/.ccache
+      CCACHE_LOGFILE: ${{ github.workspace }}/ccache.log
+      CCACHE_MAXSIZE: 12G
     steps:
       - name: Checkout WildKernels build definitions
         uses: actions/checkout@v6
