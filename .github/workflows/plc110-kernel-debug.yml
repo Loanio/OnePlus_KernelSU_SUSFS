@@ -1,6 +1,5 @@
 name: PLC110 kernel ABI artifacts
 
-
 on:
   push:
     branches:
@@ -9,11 +8,9 @@ on:
       - .github/workflows/plc110-kernel-debug.yml
   workflow_dispatch:
 
-
 permissions:
   actions: write
   contents: read
-
 
 jobs:
   build-plc110-kernel-artifacts:
@@ -28,14 +25,21 @@ jobs:
       - name: Checkout WildKernels build definitions
         uses: actions/checkout@v6
 
-
-      - name: Install ccache
+      - name: Install ccache and dos2unix
         run: |
           sudo apt-get update
           sudo apt-get install -y ccache dos2unix
-
 
       - name: Build kernel with ABI artifacts
         uses: ./.github/actions/build-kernel
         with:
           op_config_json: |
+            {"model":"OP-ACE-5-ULTRA","soc":"dimensity9400","branch":"wild/mt6991","manifest":"oneplus_ace5_ultra_v.xml","android_version":"android15","kernel_version":"6.6","os_version":"A15","lto":"thin","zyc_compiler":"","c_compiler":"kernel_platform/prebuilts/clang/host/linux-x86/clang-r510928/bin","rust_compiler":"","bindgen":"","rust_build":false,"disk_cleanup":false,"hmbird":true,"susfs":false,"opt":true,"ds":true,"bbg":true,"bbr":true,"bbr3":true,"ttl":true,"ip_set":true,"unicode":true,"ntsync":true,"sdp900ma":false,"blacklist_modules":"kernelsu,oplus_security_guard,oplus_qr_scan,oplus_score,oplus_vip_task,oplus_dns_cache,oplus_network_linkpower_module,oplus_data_module,oplus_secure_harden,oplus_security_keventupload,oplus_secure_guard_new,oplus_secure_guard,coresight_tpda,coresight_tgu,coresight_trace_noc,coresight_dummy,coresight_remote_etm,coresight_tpdm,coresight_uetm,coresight_stm,coresight_tmc_sec,f_fs_ipc_log,qcom_iommu_debug,qti_battery_debug,rdbg,stm_heartbeat,stm_p_ost,stm_core,stm_ftrace,stm_console,spmi_pmic_arb_debug","uname":"OP-WILD"}
+          ksu_type: KSUN
+          ksu_branch_or_hash: dev
+          susfs_commit_hash_or_branch: ec03d0c73b821afa1d5037d6d493216f59744fcb
+          optimize_level: O2
+          mlgo: true
+          clean: false
+          debug: true
+          github_token: ${{ github.token }}
